@@ -46,19 +46,54 @@ class HomePage extends StatelessWidget {
             ),
             SizedBox(height: 20),
             // TASK 7
-            Text('Created by: William Morgan')
+            Text('Created by: William Morgan'),
+            SizedBox(height: 20),
+            CounterWidget(), 
+            SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
                 print('Button Clicked!');
               },
               // TASK 8
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.green)
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               // TASK 6: Change the text on the button
               child: Text('Press Here!'),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class CounterWidget extends StatefulWidget {
+  @override
+  _CounterWidgetState createState() => _CounterWidgetState();
+}
+
+class _CounterWidgetState extends State<CounterWidget> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text('Count: $_count', style: TextStyle(fontSize: 24)),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              onPressed: () => setState(() => _count--),
+              child: Icon(Icons.remove),
+            ),
+            SizedBox(width: 20),
+            ElevatedButton(
+              onPressed: () => setState(() => _count++),
+              child: Icon(Icons.add),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
